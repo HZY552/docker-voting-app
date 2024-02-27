@@ -1,15 +1,20 @@
 package worker;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+import org.json.JSONObject;
+
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.exceptions.JedisConnectionException;
-import java.sql.*;
-import org.json.JSONObject;
 
 class Worker {
   public static void main(String[] args) {
     try {
-        Jedis redis = connectToRedis("127.0.0.1");
-        Connection dbConn = connectToDB("127.0.0.1");
+        Jedis redis = connectToRedis(System.getenv("REDIS_HOSTNAME"));
+        Connection dbConn = connectToDB(System.getenv("DB_HOSTNAME"));
 
         System.err.println("Watching vote queue");
 
